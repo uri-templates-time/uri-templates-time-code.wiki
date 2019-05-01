@@ -4,9 +4,6 @@
 
 <p><center></center></p>
 
-<script>alert('here')</script>
-
-
 This page will be used for the development of future versions of the standard.  See this history of this page to identify changes from the previous version.  See also the [[uri_templates_notes|telecon notes]].
 
 The text for the last official release of this standard on October 21st, 2015 is available at http://tsds.org/uri_templates_v1.
