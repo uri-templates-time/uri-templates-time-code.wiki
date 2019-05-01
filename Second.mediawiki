@@ -1,0 +1,8 @@
+__TOC__
+
+Second page
+[first page](first)
+= section 1 =
+stuff
+= section 2 =
+stuff 2
