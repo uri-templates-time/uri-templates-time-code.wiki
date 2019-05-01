@@ -139,7 +139,7 @@ This chart illustrates the basic syntax for date fields of varying complexity:
 
 The simplest field is just a marker character followed by a single-character code, as in <code>$Y</code>, where the uppercase 'Y' is an actual code that denotes a field to be interpreted as a 4-digit year. For any single-character code, parentheses are not required, but can be used, as in <code>$(Y)</code>.
 
-The most commonly used codes are (see the [[#Full_List_of_Codes|next section]] for complete list):
+The most commonly used codes are (see the [[#Full_List_of_Field_Codes|next section]] for complete list):
 * <code>$Y</code> zero-padded four digit year
 * <code>$j</code> zero-padded three digit day of year
 * <code>$m</code> zero-padded two digit month
