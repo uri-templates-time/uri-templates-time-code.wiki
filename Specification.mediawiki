@@ -4,13 +4,13 @@
 
 <p><center></center></p>
 
-This page will be used for the development of future versions of the standard.  See this history of this page to identify changes from the previous version.  See also the [[uri_templates_notes|telecon notes]].
+This page will be used for the development of future versions of the standard.  See this history of this page to identify changes from the previous version.
 
 The text for the last official release of this standard on October 21st, 2015 is available at http://tsds.org/uri_templates_v1.
 
 = Introduction =
 
-A URI template is a string that contains special fields.  The special fields allow a time range to be associated with each URI in the collection. This specification describes the special fields needed to capture the file and directory naming conventions used for data and images in heliophysics science data archives, but could describe any set of URIs containing date elements that follow a broad range of conventions.  Note that the templates themselves are not URIs, but instead they simply describe how URIs are generated or interpreted.
+A URI template is a string that contains special fields.  The special fields allow a time range to be associated with each URI in the collection. This specification describes the special fields needed to capture the file and directory naming conventions used for data and images in heliophysics science data archives but could describe any set of URIs containing date elements that follow a broad range of conventions.  Note that the templates themselves are not URIs, but instead they simply describe how URIs are generated or interpreted.
 
 In order to be describable by a URI template, a data collection must have files and directories that are named such that the date elements in the names unambiguously identify the time range covered by each file. The templates allow an association to be made between an individual URI and a time range. Conceptually, this is similar to indexing data files by time range. 
 
