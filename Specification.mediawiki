@@ -435,9 +435,9 @@ Modifiers:
 Consider a dataset that has yearly directories and then filenames with a single digit year in the filename and also a three digit day of year.
 
 <pre>
-http://example.com/data/1984/mag_5364.txt
-http://example.com/data/1984/mag_5365.txt
-http://example.com/data/1984/mag_5366.txt
+http://example.com/data/1984/mag_4364.txt
+http://example.com/data/1984/mag_4365.txt
+http://example.com/data/1984/mag_4366.txt
 http://example.com/data/1985/mag_5001.txt
 http://example.com/data/1985/mag_5002.txt
 http://example.com/data/1985/mag_5003.txt
