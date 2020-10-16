@@ -112,7 +112,7 @@ This chart illustrates the basic syntax for date fields of varying complexity:
 
 {|
 | Full Date Field:
-| <code>$(code;&#8203;modifier=value;&#8203;mod2=val2)</code>
+| <code>$(code;modifier=value;mod2=val2)</code>
 | multi-character code with two modifiers, each with a different value
 |-
 | Simpler Possibilities:
