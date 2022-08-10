@@ -4,6 +4,7 @@ Unit tests are located in https://github.com/hapi-server/uri-templates
 
 The specification was created by developers who had created their own flavor of URI Templates. Code for interpreting various types of templates include:
 
+* UriTemplatesJava is a stand-alone implementation: https://github.com/hapi-server/uri-templates/tree/master/UriTemplatesJava
 * Autoplot (Java) implementation: http://jfaden.net/AutoplotServlet/URI_Templates.jsp
 * FileFinder (Java) http://filefinder.elasticbeanstalk.com/v1/finder
 * TSDSET (Javascript) https://github.com/rweigel/tsdset/blob/master/lib/expandtemplate.js (limited set of features supported)
