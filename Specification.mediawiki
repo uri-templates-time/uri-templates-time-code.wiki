@@ -616,7 +616,7 @@ If you want to add your own codes for URIs that are internal to your application
 
 == Reserved Codes ==
 
-These codes are already in use: '''Y y m b d j H M S v x'''
+These codes are already in use: '''Y y m b d j H M S N v x'''
 
 These field codes are not implemented now, but they might be added to a future version of the spec:
 
@@ -632,10 +632,6 @@ These field codes are not implemented now, but they might be added to a future v
 <code>$p</code> - AM or PM
 * modifier
 **(optional) <code>case=lc|uc</code> (default=uc)
- 
-<code>$N</code> - number of nanoseconds
-* modifier
-** None.
 
 Might add this later - an option to the wildcard code:
 
