@@ -142,6 +142,7 @@ The most commonly used codes are (see the [[#Full_List_of_Field_Codes|next secti
 * <code>$H</code> zero-padded two digit hour
 * <code>$M</code> zero-padded two digit minute
 * <code>$S</code> zero-padded two digit second
+* <code>$N</code> zero-padded nine digit nanoseconds
 
 Consider this example template: <code>data_$Y-$(m;pad=none)-$d.dat</code>. The file names will have year <code>$Y</code>, month number <code>$m</code>, and day-of-month <code>$d</code> elements. The modifier on the month field indicates that the month numbers are not zero-padded. The day-of-month numbers are zero-padded, because this is the default behavior of the <code>$d</code> code. File names generated from this template would look like this:
 <pre>
@@ -173,7 +174,7 @@ As mentioned in the introduction, a few of the codes will preclude a template fr
 We take an aside here to point out that the full set of date codes in this spec allows file names that are potentially very strange or obscure. This specification is ''not'' meant to define a convention for naming files in future data collections. The spec was designed to capture as many of file naming schemes that are found "in the wild," and many of these represent poor choices that resulted in directory or file names that are overly compact, confusing, or difficult to process in an automated way. The basic principle is to keep filenames intuitive and uniform, but this spec is not the place to look for recommended naming conventions.  A complete set of recommended naming conventions will be described in a [[Recommended file and data collection naming practices]]. 
 </div>
 
-==  Y, y, m, b, d, j, H, M, and S ==
+==  Y, y, m, b, d, j, H, M, S and N ==
 
 The full description for each of these codes is included below, but they have many common modifiers that are described in this section.
 
@@ -315,6 +316,11 @@ Parsing example: When something interesting happens, data are logged for 10 seco
  2001-01-01-000000.txt
  2001-01-01-000031.txt
  2001-01-01-000045.txt
+
+== N ==
+Integer nanoseconds. This is used as a place holder for the last component of the seven-integer decomposed representation
+of the time, [ Y, m, d, H, M, S, N ], but may also be used with the "div" modifier to represent subseconds.  Note though
+this is more concise than subsec (see below), this subsec should still be used.  ($(N;div=1000) is the same as $(subsec;places=6)).
 
 == periodic ==
 
