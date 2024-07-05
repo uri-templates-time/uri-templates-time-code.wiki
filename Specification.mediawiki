@@ -344,7 +344,7 @@ Example: Data from two instruments, A and B, are saved in daily files.
  2000-01-02-B.dat
 Template: <code>$Y-$m-$d-$(enum;values=A,B)</code>.
 
-To communicate the meaning of the values, the optional <code>id</code> modifier may be used: <code>$Y-$m-$d-$(enum;values=A,B;id=InstrumentName)</code>.  This field merely helps identify the field.  There is no change in the generated list.
+To communicate the meaning of the values, the optional <code>id</code> modifier may be used: <code>$Y-$m-$d-$(enum;values=A,B;id=InstrumentName)</code>.  This merely helps identify the field.  There is no change in the generated list.
 
 == hrinterval ==
 '''URI templates with $(hrinterval) can be used for generation or parsing.'''
