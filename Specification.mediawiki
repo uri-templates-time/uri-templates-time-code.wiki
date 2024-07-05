@@ -320,7 +320,7 @@ Parsing example: When something interesting happens, data are logged for 10 seco
 == N ==
 Integer nanoseconds. This is used as a place holder for the last component of the seven-integer decomposed representation
 of the time, <code>[ Y, m, d, H, M, S, N ]</code>, but may also be used with the "div" modifier to represent subseconds.  Note though
-this is more concise than subsec (see below), this subsec should still be used.  (<code>$(N;div=1000)</code> is the same as <code>$(subsec;places=6))</code>.
+this is more concise than subsec (see below), this subsec should still be used.  (<code>$(N;div=1000)</code> is the same as <code>$(subsec;places=6)</code>).
 
 == periodic ==
 
