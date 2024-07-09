@@ -570,7 +570,7 @@ In some cases, the end time in the filename is intended to be inclusive. For exa
 
 The <code>shift</code> modifier requires a value: the amount by which the associated date value is shifted.  It is important to understand what is being shifted. The file contents have an actual duration of 2 days in the example, and this value need to be shifted by -1 day to get the date value that goes in the filename, so the modifier value would be negative, as in <code>shift=-1d</code>. Thus the modifier value answers the question: "How much time is added to the actual file duration to get the time stamp value that goes in the file name?"
 
-So the full template for the above example would be <code>data_$Y_$j_$(Y;end)_$(j;duration=2;shift=-1;phasestart=2009-001).dat</code>. This template would enable generation of these file names. If this were a real naming scheme, it would break down at the year boundary, so if the files had different names there, the template scheme would not be able to represent those file names.
+So the full template for the above example would be <code>data_$Y_$j_$(Y;end)_$(j;shift=-1;phasestart=2009-001).dat</code>. This template would enable generation of these file names. If this were a real naming scheme, it would break down at the year boundary, so if the files had different names there, the template scheme would not be able to represent those file names.
 
 Note that the units for the duration and shift are not indicated, but default to days, since they are being used on a date field representing a day value.
 
