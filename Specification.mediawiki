@@ -436,6 +436,7 @@ Modifiers:
 * <code>name=<identifier giving a name to this part of the filename></code> - (optional) 
 * <code>regex='<pattern string inside single quotes>'</code> - (optional);  May not be used with the <code>len</code> modifier
 * <code>len=<integer number of characters in the field></code> - (optional); May not be used with the <code>regex</code> modifier
+* <code>pad=underscore|_|space|none</code> - (optional); Used with <code>len</code>, this is used to pad the field to make it fixed length.
 
 '''Example'''
 
