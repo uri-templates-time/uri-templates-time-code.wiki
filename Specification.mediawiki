@@ -608,6 +608,14 @@ Examples:
 :<code>data_$H$(M;Y=2004;j=365).txt</code>
 
 
+= Use Cases =
+Autoplot uses URI_Templates in its aggregation feature, where data from multiple files are combined into long time series.  Its PNG Walk Tool uses URI_Templates to describe the time range associated with image files.
+
+This website allows for testing URI templates: https://cottagesystems.com/AutoplotServlet/URI_Templates.jsp
+
+CDAWeb is using the URI_Templates standard to describe PNG Walks in https://spdf.gsfc.nasa.gov/pub/catalogs/spdf-plotwalk-catalog.json
+
+
 
 = Appendix =
 
