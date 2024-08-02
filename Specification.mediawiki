@@ -625,16 +625,18 @@ These field codes are not implemented now, but they might be added to a future v
 * modifiers
 ** (optional) <code>fmt=abbrev|full</code> (default=abbrev to three letters)
 ** (optional) <code>case=lc|uc|cap</code>  (default=lc)
-      
+
 <code>$I</code> - hour of day, from 1 to 12, used with $p
 * modifier
 **(optional) <code>pad=zero|none|space|underscore</code> (default=zero (means two places))
- 
+
 <code>$p</code> - AM or PM
 * modifier
 **(optional) <code>case=lc|uc</code> (default=uc)
 
 <code>$z</code> - numeric time zone like -0400 
+This is useful for parsing and displaying or reading data in local times.  This can also be implemented somewhat with shift.
+* no modifiers
 
 Might add this later - an option to the wildcard code:
 
