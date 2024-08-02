@@ -638,7 +638,7 @@ Might add this later - an option to the wildcard code:
 
 <code>$x</code> (this is the already the code for a wildcard)
 * modifier
-* (optional) <code>datecode=<valid date code></code> (this wildcard element in the filename is actually a date element)
+** (optional) <code>datecode=<valid date code></code> (this wildcard element in the filename is actually a date element)
 
 
 The <code>Q</code> code is reserved for extensibility. This code may eventually be used to represent an extended code not supported by the standard. Thus <code>$(Q;ext=b)</code> would indicate an
