@@ -1,6 +1,6 @@
 [Specification](Specification)
 
-Unit tests are located in https://github.com/uri-templates-time/uri-templates
+Unit tests are located in https://github.com/uri-templates-time/uri-templates/blob/master/formatting.json and https://github.com/uri-templates-time/uri-templates/blob/master/parsing.json
 
 The specification was created by developers who had created their own flavor of URI Templates. Code for interpreting various types of templates include:
 
