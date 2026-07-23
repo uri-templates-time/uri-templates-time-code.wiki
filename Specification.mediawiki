@@ -2,15 +2,15 @@
 
 This page will be used for the development of future versions of the standard.
 
-The text for the last official release of this standard on October 21st, 2015 is at https://autoplot.org/uri_templates.pdf
+The text for the last official release of this standard, v1, on October 21st, 2015, is at https://autoplot.org/uri_templates.pdf
 
 = Introduction =
 
-A URI template is a string that contains special fields.  The special fields allow a time range to be associated with each URI in the collection. This specification describes the special fields needed to capture the file and directory naming conventions used for data and images in heliophysics science data archives but could describe any set of URIs containing date elements that follow a broad range of conventions.  Note that the templates themselves are not URIs, but instead they simply describe how URIs are generated or interpreted.
+A URI template is a string that contains special fields.  The special fields allow a time range to be associated with each URI in the collection. This specification describes the special fields needed to capture the file and directory naming conventions used for data and images in heliophysics science data archives but could describe any set of URIs containing date elements that follow a broad range of conventions.  Note that the templates themselves are not URIs - they simply describe how URIs are generated or interpreted.
 
 In order to be describable by a URI template, a data collection must have files and directories that are named such that the date elements in the names unambiguously identify the time range covered by each file. The templates allow an association to be made between an individual URI and a time range. Conceptually, this is similar to indexing data files by time range. 
 
-Consider this collection of daily files with the year, month, and month day in the file names:
+Consider this collection of daily files with the year, month, and day of the month in the file names:
 <pre>
 data_2015_02_23.dat
 data_2015_02_24.dat
@@ -23,7 +23,7 @@ The intended use for the templates is within applications or services that can l
 
 [[media/template_use_overview.png|thumb|600px|left|Figure 1: The templates are designed to describe the file names in data collections in order to support generic file discovery mechanisms.]]<br style="clear:both"/>
 
-The template specification itself does not indicate how a service goes about finding files, but it is designed to support multiple ways of associating a time range with a URI (and thus finding out which URIs are actually present in the user's time range). Therefore the specification supports two key capabilities:
+The template specification itself does not indicate how a service finds files, but it is designed to support multiple ways of associating a time range with a URI (and thus determining which URIs are actually present in the user's time range). Therefore, the specification supports two key capabilities:
 
 # GENERATION: Use a URI template and a time range to create a list of possible URIs for that time range.
 # PARSING: Given a list of URIs and a URI template, extract a time range from each URI, effectively identifying the URIs that fall within the given time range.
@@ -36,9 +36,9 @@ The templates are also designed to support a '''parsing''' capability. In this s
 
 [[media/generation_and_parsing.png|thumb|left|600px|Figure 2: The URI Template Specification captures enough information about file names to support the both the generation of URIs given a time range and the parsing of URIs to obtain a time range for each one.]]<br style="clear:both"/>
 
-Both parsing and generation capabilities are important, because each capability alone is insufficient for some cases.  For example, if a listing of available files cannot be obtained (perhaps the web server does not allow directory listings), then the generation capability is the only way to get started -- the service must first generate a list of potential filenames, and then possibly do an existence test done for each generated URI. But sometimes the generation of URIs is not possible because the file names contain characters that cannot be described or known apriori. Unpredictable file name components include elements like mission elapsed time integers, unusually formatted version numbers, or even strange processing ids that end up looking like random numbers. In these cases, the URIs must be obtained (from some type of listing mechanism available for that URI), and then the template can be used to parse each URI to obtain a time range. The random characters are skipped over in the parsing process since they do not affect the time. Note that if file names cannot be generated AND a listing is unavailable, then of course no access is possible.
+Both parsing and generation capabilities are important, because each capability alone is insufficient for some cases.  For example, if a listing of available files cannot be obtained (perhaps the web server does not allow directory listings), then the generation capability is the only way to get started -- the service must first generate a list of potential filenames, and then possibly do an existence test for each generated URI. But sometimes generating URIs is not possible because the file names contain characters that cannot be described or known a priori. Unpredictable file name components include elements like mission elapsed time integers, unusually formatted version numbers, or even strange processing IDs that end up looking like random numbers. In these cases, the URIs must be obtained (from some type of listing mechanism available for that URI), and then the template can be used to parse each URI to obtain a time range. The random characters are skipped over in the parsing process since they do not affect the time. Note that if file names cannot be generated AND a listing is unavailable, then of course no access is possible.
 
-A service might decide to use only the parsing capability. In this case, it would only work with data collections for which a listing is available, but such a service could still fully support the URI template specification. If a service only used the generation capability, there are a few template features that such a service could not support. The template codes that preclude URI generation are indicated in the discussion further below.
+A service might decide to use only the parsing capability. In this case, it would only work with data collections for which a listing is available, but such a service could still fully support the URI template specification. If a service used only the generation capability, there are a few template features it could not support. The template codes that preclude URI generation are indicated in the discussion further below.
 
 The following examples illustrate the generation and parsing capabilities.
 
@@ -88,13 +88,13 @@ http://example.com/2015/data_2015_365_id93039.cdf
 
 == Time Range Boundary Issues ==
 
-In the Parsing Example above, note that no files from 2016 are included in the results list. This is because the time range provided has an overlap of zero seconds with data in 2016, but this type of boundary condition may vary from service to service, since the URI template spec does not specify how services treat user input values and boundary values. It is suggested that services treat the time boundaries of the data files as slightly fuzzy, so it might make sense to add some safety padding to a user's request, so that slightly more files than requested are returned. But again, this is a service specific detail. The URI template spec only indicates what the time range is for each URI in the dataset.
+In the Parsing Example above, note that no files from 2016 are included in the results list. This is because the time range provided has an overlap of zero seconds with data in 2016, but this type of boundary condition may vary from service to service, since the URI template spec does not specify how services treat user input values and boundary values. It is suggested that services treat the time boundaries of the data files as slightly fuzzy, so it might make sense to add some safety padding to a user's request, so that slightly more files than requested are returned. But again, this is a service-specific detail. The URI template spec only indicates what the time range is for each URI in the dataset.
 
 = Basic Syntax = 
 
 URI templates are text containing embedded date fields. Each date field is indicated using a leading marker character, namely a dollar sign <code>$</code>. If a URI contains a literal <code>$</code> (as would happen if the <code>$</code> character is present in the actual filename), this can be captured in the template string by inserting <code>$$</code>.
 
-The use of the <code>$</code> marker character was motivated by a desire to distinguish this standard from other similar date specifications, many of which use <code>%</code> as a marker character. (Consider for example, the <code>ptime</code> function common in many C libraries.) By using a <code>$</code>, the URI templates will look different, and this hopefully serves as a reminder to users that the meanings of date fields in this standard are different than those in other standards. Also, the <code>%</code> character in URIs indicates the start of an escape sequence (a space is escaped as <code>%20</code>, for example). Therefore the use of <code>$</code> in template strings prevents further visual conflict with the escape sequences.
+The use of the <code>$</code> marker character was motivated by a desire to distinguish this standard from other similar date specifications, many of which use <code>%</code> as a marker character. (Consider, for example, the <code>ptime</code> function common in many C libraries.) By using a <code>$</code>, the URI templates will look different, and this hopefully serves as a reminder to users that the meanings of date fields in this standard are different than those in other standards. Also, the <code>%</code> character in URIs indicates the start of an escape sequence (a space is escaped as <code>%20</code>, for example). Therefore, the use of <code>$</code> in template strings prevents further visual conflict with the escape sequences.
 
 Following the marker character is a date field, which consists of a code with optional modifiers, and the modifiers may have values. A code will always start with a single letter (upper or lower case) followed by zero or more letters, digits or underscores. Modifier names follow the same convention. Most codes are single characters, and most modifiers are short words.
 
@@ -103,7 +103,7 @@ Some codes allow or require modifiers that change the characteristics or behavio
 The modifier values are restricted to be one of:
 # a signed integer
 # an integer followed by one of these single letter date codes: <code>Y, m, d, H, M, S</code>
-# any alpha numeric string, i.e., one or more numbers, letters or underscores and also <code>:</code> and <code>.</code> and <code>-</code>  (ISO8601 strings meet this criteria)
+# any alphanumeric string, i.e., one or more numbers, letters or underscores and also <code>:</code> and <code>.</code> and <code>-</code>  (ISO8601 strings meet this criteria)
 # a single quoted string
 
 If the field code is longer than one character, or if modifiers are present, the entire field must be surrounded with parentheses. Parentheses may be used for single-character codes, but this is not required.
@@ -182,7 +182,7 @@ Common modifiers
 * <code>begin</code> - (optional) indicates that this field belongs to the begin time (use if, for example, a filename has begin and end times in it).  It is assumed that times refer to the beginning of the interval, and this should be used when end time fields precede the begin field.
 * <code>end</code> - (optional) indicates that this field belongs to the end time (if a filename has begin and end times in it).  All fields after this are considered to be part of the end time.
 * <code>delta=<integer with optional unit></code> - (optional) specifies the duration or span covered by this file or the increment of the code to get the next filename.
-* <code>div=<integer></code> - (optional) the field will be divided when formatting and multiplied when parsing, to support blocks of numbers.  For example <code>$(j;div=100)XX</code> is first digit (0,1,2,3) of the day of year, and has a width of 100 days.  <code>$(N,div=1000)</code> would be microseconds, but <code>$(subsec;places=6)</code> should still be used.
+* <code>div=<integer></code> - (optional) the field will be divided when formatting and multiplied when parsing, to support blocks of numbers.  For example <code>$(j;div=100)XX</code> is the first digit (0,1,2,3) of the day of year, and has a width of 100 days.  <code>$(N,div=1000)</code> would be microseconds, but <code>$(subsec;places=6)</code> should still be used.
 * <code>sparse</code> - (optional) indicates that many of the generated URIs may not actually exist; this is likely to be needed for the smaller time values, such as seconds <code>$subsec</code>, where it is unlikely that there is a new data file for every millisecond
 * <code>phasestart=<ISO8601 date></code> - (optional except when <code>delta</code> in year or day field) when to start the delta.  The default is the smallest value that the field may take in which <code>delta</code> is used (e.g., 0 for <code>H</code>, 1 for <code>j</code>).
 * <code>shift=<integer with optional unit></code> - (optional) if a date value in the filename is incorrect or does not represent the actual date range covered by the file content, this keyword can adjust the time value by a constant offset; this is somewhat complicated and is explained further below   '''verify this is ok -- used to be just:''' shift the generated end date by this amount
@@ -193,14 +193,14 @@ The units of <code>delta</code> and <code>shift</code> default to the unit of th
 
 ''delta example''
 
-The duration of a file is assumed to be one unit of the smallest date code in the template. You can change this with the <code>delta</code> modifier. Suppose a collection of files contains data in 6 month chunks, and also each file has a name with year and month values.
+The duration of a file is assumed to be one unit of the smallest date code in the template. You can change this with the <code>delta</code> modifier. Suppose a collection of files contains data in 6-month chunks, and also each file has a name with year and month values.
 <pre>
 data_2009_01.dat
 data_2009_07.dat
 data_2010_01.dat
 data_2010_07.dat
 </pre>
-In order to indicate this 6 month duration for each file, the template would need to be
+In order to indicate this 6-month duration for each file, the template would need to be
 
 <code>data_$Y_$(m;delta=6).dat</code>   (Note: you can specify the units as months <code>data_$Y_$(m;delta=6m).dat</code> but this is redundant since the units default to months in this case.)
 
@@ -227,7 +227,7 @@ Any of these templates would describe these files:
 
 ''shift example''
 
-Sometimes file names contain date elements for a begin time and and end time. Often, the interpretation of the date elements for the end time may be different than for the begin time. As an example, consider a file with the name <code>data_2005132_2005145.txt</code>. The start time of the file is almost certainly the beginning of day 132 in 2005, but the end time is ambiguous. Is it the start or end of day 145? If it is the end of the day, then the <code>shift</code> modifier is needed to communicate that the end time is shifted from the plain date value represented in the file name. The template for files like this one would be:
+Sometimes file names contain date elements for a begin time and an end time. Often, the interpretation of the date elements for the end time may be different than for the begin time. As an example, consider a file with the name <code>data_2005132_2005145.txt</code>. The start time of the file is almost certainly the beginning of day 132 in 2005, but the end time is ambiguous. Is it the start or end of day 145? If it is the end of the day, then the <code>shift</code> modifier is needed to communicate that the end time is shifted from the plain date value represented in the file name. The template for files like this one would be:
 <code>data_$Y$j_$(Y;end)($j;shift=1).txt</code>. Note that the <code>end</code> modifier is sticky in that once used, it applies to all subsequent fields.
 
 == Y ==
@@ -318,7 +318,7 @@ Parsing example: When something interesting happens, data are logged for 10 seco
  2001-01-01-000045.txt
 
 == N ==
-Integer nanoseconds. This is used as a place holder for the last component of the seven-integer decomposed representation
+Integer nanoseconds. This is used as a place-holder for the last component of the seven-integer decomposed representation
 of the time, <code>[ Y, m, d, H, M, S, N ]</code>, but may also be used with the "div" modifier to represent subseconds.  Note though
 this is more concise than subsec (see below), this subsec should still be used.  (<code>$(N;div=1000)</code> is the same as <code>$(subsec;places=6)</code>).
 
@@ -364,7 +364,7 @@ Note that because this date code is more than one letter, and because it has a r
 
 Data collections whose files cover intervals that are less than 24 hours are not unusual, and this date code is somewhat more complex than others, so more explanation is provided here using several examples.
 
-File names that describe a multi-hour time interval may contain a single date element representing that multi-hour block of time. For example, the last integer in these filenames (just after the "S") represents a 6 hour interval:
+File names that describe a multi-hour time interval may contain a single date element representing that multi-hour block of time. For example, the last integer in these filenames (just after the "S") represents a 6-hour interval:
 
 <pre>
 http://example.com/CL_QL_ORB2_2011_12_01_S01.gif
@@ -406,7 +406,7 @@ Example:
 Filename: <code>data_2015-244T17:45:03.123456</code>
 Template: <code>data_$Y-$jT$H:$M:$S.$(subsec;places=6)</code>.  
 
-Note that if this template was used for generation, it would create one filename for every millisecond, which is likely to be an overwhelming number of URIs, most of which are not likely to exist. It is recommended to use the <code>sparse</code> modifier with this field, as in <code>data_$Y-$jT$H:$M:$S.$(subsec;places=6;sparse)</code>. This modifier is not meant to prevent generation, but to indicate that many of the generated URIs may not exist. Another way to handle this kind of filename might be to give up on the sub-seconds accuracy altogether, and just use <code>$x</code> for the sub-seconds:  <code>data_$Y-$jT$H:$M:$S.$x</code>. The use of <code>$x</code> does prevent URIs from being generated.
+Note that if this template was used for generation, it would create one filename for every millisecond, which is likely to be an overwhelming number of URIs, most of which are not likely to exist. It is recommended to use the <code>sparse</code> modifier with this field, as in <code>data_$Y-$jT$H:$M:$S.$(subsec;places=6;sparse)</code>. This modifier is not meant to prevent generation, but to indicate that many of the generated URIs may not exist. Another way to handle this kind of filename might be to give up on the sub-second accuracy altogether, and just use <code>$x</code> for the sub-seconds:  <code>data_$Y-$jT$H:$M:$S.$x</code>. The use of <code>$x</code> does prevent URIs from being generated.
 
 == v ==
 
@@ -440,7 +440,7 @@ Modifiers:
 
 '''Example'''
 
-Consider a dataset that has yearly directories and then filenames with a single digit year in the filename and also a three digit day of year.
+Consider a dataset that has yearly directories and then filenames with a single-digit year in the filename and also a three-digit day of year.
 
 <pre>
 http://example.com/data/1984/mag_4364.txt
@@ -459,7 +459,7 @@ The wildcard could be made more specific using the <code>regex</code> modifier:
 <code><nowiki>http://example.com/data/$Y/mag_$(x;regex='\d')$j.txt</nowiki></code>
 (Recall that \d matches a single digit, 0-9.)
 
-Also, consider these files (from a real-world example) that have three kinds of id codes in the filenames. The first two are 5 digit number and the other is a string that is always one of "in" or "on" or "is" or "os".
+Also, consider these files (from a real-world example) that have three kinds of id codes in the filenames. The first two are 5-digit numbers, and the other is a string that is always one of "in" or "on" or "is" or "os".
 
 <pre>
 http://example.com/data/2008/2008_03_04/46564/fa_k0_ees_46564_in.gif
@@ -473,7 +473,7 @@ http://example.com/data/2008/2008_03_04/46566/fa_k0_ees_46566_on.gif
 The following template ignores the unpredictable elements in the file names:
 <code><nowiki>http://example.com/data/$Y/$Y_$m_$d/$x/fa_k0_dcf_$x_$x.gif</nowiki></code>
 
-If you want to make sure that the wildcards match more closely (to prevent potential unrelated files from matching) you could use the <code>regex</code> modifier to indicate a regular expression pattern for the wildcard elements.
+If you want to make sure that the wildcards match more closely (to prevent potentially unrelated files from matching), you could use the <code>regex</code> modifier to indicate a regular expression pattern for the wildcard elements.
 <code><nowiki>http://example.com/data/$Y/$Y_$m_$d/$(x;regexp='\d{1,5}')/fa_k0_dcf_$(x;regexp='\d{1,5}')_$(x;regexp='(?:in|on|is|os)').gif</nowiki></code>
 
 == ver ==
@@ -485,7 +485,7 @@ Example: <code>$(ver;n=1)</code>
 
 = Time Range Rules =
 
-There are two types of filenames that are supported by the standard: those with just a begin time or those that include both the begin time and end time in the filename.  The rules for finding the time range for both cases are given below.
+There are two types of filenames supported by the standard: those with just a begin time, or those that include both the begin time and end time in the filename.  The rules for finding the time range for both cases are given below.
 
 === Only a begin time in filename ===
 
@@ -522,7 +522,7 @@ the <code>6H</code> for the <code>delta</code> applies to the entire start date,
  data_2000_01_02_12.txt
  data_2000_01_02_18.txt
 
-The hour, minute, second, and also the month date fields have a natural defaults for their starting points (hours start at a day boundary, minutes at an hour boundary, seconds start at the minute boundary, and months start at the year boundary), so that the start of the phase is always clear when interpreting delta modifiers for these date elements. 
+The hour, minute, second, and also the month fields have natural defaults for their starting points (hours start at a day boundary, minutes at an hour boundary, seconds start at the minute boundary, and months start at the year boundary), so that the start of the phase is always clear when interpreting delta modifiers for these date elements. 
 
 But for year and day fields, the starting point of the delta is arbitrary and therefore must be stated explicitly using the <code>phasestart</code> modifier in order for generation to be possible. Year and day fields with a delta and no <code>phasestart</code> modifier can only be used for only parsing of URIs.
 
@@ -537,7 +537,7 @@ NOTE: Do not confuse the <code>phasestart</code> with the start time of the data
 
 === Begin and end time in filename ===
 
-If the filename has both a begin and end date in the filename, then when parsing the filename, these two dates give the time range for that URI. 
+If the filename has both a begin and end date, then when parsing the filename, these two dates give the time range for that URI. 
 
 When generating URIs of this type, the end time must be inferred from the start time. The default delta to apply to the start time is assumed to be one unit of the smallest date field. This can be overridden by specifying a <code>delta</code> modifier on the begin time.
 
@@ -554,13 +554,13 @@ Data files with a one-day duration:
 
 Data files with a 4-hour duration
 * Filename: <code>ace_mag_2005_001_00_to_2005_001_04.cdf</code>
-: The start time is at hour 00 and the stop time is at (the beginning of) hour 04. This is a 4 hour duration. Therefore the <code>delta</code> must be specified because otherwise the default duration of 1 hour would be used, which is incorrect.
+: The start time is at hour 00 and the stop time is at (the beginning of) hour 04. This is a 4-hour duration. Therefore, the <code>delta</code> must be specified because otherwise the default duration of 1 hour would be used, which is incorrect.
 * Template: <code>ace_mag_$Y_$j_$(H;delta=4)_to_$(Y;end)_$j_$H.cdf</code>
 : The <code>delta</code> on the begin time indicates the offset to be applied to get the end time
 
 Data files with a 4-day duration
 * Filename: <code>ace_mag_2005_001_to_2005_005.cdf</code>
-: The start time is on day 001 of 2005 and the end time is at (the beginning of) day 005, giving a 4 day duration. The <code>delta</code> must be specified because otherwise the duration would default to one unit of smallest time field, which would be 1 day, and that is not correct.
+: The start time is on day 001 of 2005 and the end time is at (the beginning of) day 005, giving a 4-day duration. The <code>delta</code> must be specified because otherwise the duration would default to one unit of the smallest time field, which would be 1 day, and that is not correct.
 * Template: <code>ace_mag_$Y_$(j;delta=4;phasestart=2005-01-09)_to_$(Y;end)_$j_$H.cdf</code>
 : Because this delta is being applied to a day-of-year field, this field must also include the <code>phasestart</code>, because there is no common phase for a day field. Notice also that the value for the <code>phasestart</code> modifier can be any valid starting date for any file in the collection. 2005-01-09 is the start date of the third file in year 2005. The phase start value is only used for generation of URIs -- it is not needed just to parse the URI. Also notice that at year boundaries, this pattern would break down (the files would have to use some other duration scheme for the last file of the year).
 
@@ -569,7 +569,7 @@ Data files with a 4-day duration
 
 In some cases, the end time in the filename is intended to be inclusive. For example, consider the case where the file <code>data_2009_001_2009_002.dat</code> contains two days of data -- the end day is inclusive (the next file in the list would be <code>data_2009_003_2009_004.dat</code>). To parse or to generate these filenames, a <code>shift</code> modifier is needed on the end time.  
 
-The <code>shift</code> modifier requires a value: the amount by which the associated date value is shifted.  It is important to understand what is being shifted. The file contents have an actual duration of 2 days in the example, and this value need to be shifted by -1 day to get the date value that goes in the filename, so the modifier value would be negative, as in <code>shift=-1d</code>. Thus the modifier value answers the question: "How much time is added to the actual file duration to get the time stamp value that goes in the file name?"
+The <code>shift</code> modifier requires a value: the amount by which the associated date value is shifted.  It is important to understand what is being shifted. The file contents have an actual duration of 2 days in the example, and this value needs to be shifted by -1 day to get the date value that goes in the filename, so the modifier value would be negative, as in <code>shift=-1d</code>. Thus the modifier value answers the question: "How much time is added to the actual file duration to get the time stamp value that goes in the file name?"
 
 So the full template for the above example would be <code>data_$Y_$j_$(Y;end)_$(j;shift=-1;phasestart=2009-001).dat</code>. This template would enable generation of these file names. If this were a real naming scheme, it would break down at the year boundary, so if the files had different names there, the template scheme would not be able to represent those file names.
 
@@ -588,12 +588,12 @@ data_002.txt
 </pre>
 The coarse-grained, context date values can be hard-coded into the template so that a complete date range can be identified when parsing the URI. This template
 <code>data_$(j;Y=2004).txt</code>
-disambiguates the date by providing a context year for the day of year values. (Evidently, the users of this data all know that it was from 2004.)
-The URI template is then able to correctly parse the URIs and obtain a fully defined date range. Also, if you wanted to generate URIs given this template and a date range, the generation mechanism would know to only generate files for 2004.
+disambiguates the date by providing a context year for the day-of-year values. (Evidently, the users of this data all know that it was from 2004.)
+The URI template can then be used to correctly parse the URIs and obtain a fully defined date range. Also, if you wanted to generate URIs given this template and a date range, the generation mechanism would know to only generate files for 2004.
 
 Allowed context date elements are: <code>Y m d j H M S</code>
 
-These context date elements are applied to the entire date value, and so can appear on any field of that date value, i.e., the year context can be set on any field of the begin date, and likewise for the end date.
+These context date elements apply to the entire date value and can appear on any field of that date value; for example, the year context can be set on any field of the begin date, and likewise for the end date.
 
 The following fields can have their context specified this way: <code>m d j H M S</code>
 
@@ -621,7 +621,7 @@ CDAWeb is using the URI_Templates standard to describe PNG Walks in https://spdf
 
 == Extending the standard ==
 
-If you want to add your own codes for URIs that are internal to your application, this is possible. These URIs will of course break the standard and should not "escape" outside your application. You must use codes that are not being used by the spec, and they should be preferably multi-character codes.
+If you want to add your own codes for URIs that are internal to your application, this is possible. These URIs will of course break the standard and should not "escape" outside your application. You must use codes that are not being used by the spec, and they should preferably be multi-character codes.
 
 == Reserved Codes ==
 
@@ -648,7 +648,7 @@ This is useful for parsing and displaying or reading data in local times.  This 
 
 Might add this later - an option to the wildcard code:
 
-<code>$x</code> (this is the already the code for a wildcard)
+<code>$x</code> (this is already the code for a wildcard)
 * modifier
 ** (optional) <code>datecode=<valid date code></code> (this wildcard element in the filename is actually a date element)
 
@@ -656,11 +656,3 @@ Might add this later - an option to the wildcard code:
 The <code>Q</code> code is reserved for extensibility. This code may eventually be used to represent an extended code not supported by the standard. Thus <code>$(Q;ext=b)</code> would indicate an
 application specific external code <code>b</code>. The idea is that a standard interpreter of the templates would treat all <code>Q</code> codes as wildcards. The <code>Q</code> code would also need
 a required qualifier to indicate the application or namespace of the extended code. Thus the full extended code would look like <code>$(Q;ext=b;app=org.myorg.myproject)</code>.
-
-== JavaCC Parsing Grammar ==
-
-A parsing grammar for JavaCC has been created that tokenizes and parses template URIs for version 1 of the specification. An entire example application is available here [[uri-templates-2015-10-09.tgz]], and the JavaCC parsing tree file is here [[uri_template.jjt]]. This mechanism does only syntax checking -- it does not verify all the rules and constraints that apply to each field. It just checks that the field are well-formed. The sample application includes several sample templates and also provides additional Java classes for separating a URI template into parts so that the field names (each with modifiers and modifier values) can be obtained in a list.
-
-For information about the JavaCC parsing engine, see [https://java.net/projects/javacc the JavaCC page] (or [http://javacc.java.net/ this] page. A good book about it is [http://generatingparserswithjavacc.com/ here]. There is also a [http://eclipse-javacc.sourceforge.net/ decent JavaCC plugin for Eclipse].
-
-See this application [[uri-templates-2015-10-09.tgz]] for a context in which to use the above JavaCC parsing tree.
