@@ -2,7 +2,7 @@
 
 This page will be used for the development of future versions of the standard.
 
-The text for the last official release of this standard on October 21st, 2015 was available at `http://tsds.org/uri_templates_v1`.  This site is no longer operating, and a copy of this is at https://autoplot.org/uri_templates.pdf
+The text for the last official release of this standard on October 21st, 2015 is at https://autoplot.org/uri_templates.pdf
 
 = Introduction =
 
